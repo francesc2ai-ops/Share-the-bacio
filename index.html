@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Under the Same Stars</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--navy:#001a66;--g1:#b58a2e;--g2:#f6dc7a;--line:rgba(212,162,51,.6)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#000b33}
+*{box-sizing:border-box}
+body{margin:0;background:#000b33;color:#fff;font-family:'Josefin Sans',system-ui,sans-serif;font-size:16px;line-height:1.45;display:flex;justify-content:center}
+.app{width:100%;max-width:420px;min-height:100dvh;position:relative;overflow:hidden;background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%232a5bb5' fill-opacity='.35'%3E%3Cpath transform='translate(30 40) scale(1.4)' d='M10 0l2.9 6.9 7.5.6-5.7 4.9 1.8 7.3L10 15.7 3.5 19.7l1.8-7.3L-.4 7.5l7.5-.6z'/%3E%3Cpath transform='translate(170 90)' d='M10 0l2.9 6.9 7.5.6-5.7 4.9 1.8 7.3L10 15.7 3.5 19.7l1.8-7.3L-.4 7.5l7.5-.6z'/%3E%3Cpath transform='translate(90 190) scale(1.8)' d='M10 0l2.9 6.9 7.5.6-5.7 4.9 1.8 7.3L10 15.7 3.5 19.7l1.8-7.3L-.4 7.5l7.5-.6z'/%3E%3Cpath transform='translate(215 215) scale(.8)' d='M10 0l2.9 6.9 7.5.6-5.7 4.9 1.8 7.3L10 15.7 3.5 19.7l1.8-7.3L-.4 7.5l7.5-.6z'/%3E%3C/g%3E%3C/svg%3E")}
+@media(min-width:520px){body{padding:24px 0}.app{min-height:800px;border-radius:36px;box-shadow:0 0 0 8px #00123f,0 30px 80px #000a}}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 22px 0}.hm{justify-self:start;color:#fff;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;letter-spacing:.08em}.pill{justify-self:end}
+.app[data-s=home] .hd{display:none}
+.wm{font-style:italic;font-weight:700;font-size:30px;letter-spacing:.02em;margin:10px 0 0;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}.wm.sm{font-size:17px;margin:0}
+.disc{position:sticky;top:0;z-index:5;background:#f6dc7a;color:#001a66;font-size:12px;font-weight:600;letter-spacing:.04em;text-align:center;padding:7px 12px;line-height:1.35}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;letter-spacing:.1em}
+.scr{display:none;padding:18px 22px 28px}.scr.on{display:block}
+.c{text-align:center}
+.t{font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin:0 0 6px;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+h1.t{font-size:25px;letter-spacing:.14em}h2.t{font-size:22px}
+.sub{margin:0 0 16px;color:#dbe4ff}
+.tag{font-style:italic;font-size:17px;margin:0 0 6px}
+.star{display:flex;align-items:center;gap:10px;margin:12px auto;max-width:260px;color:var(--g2);font-size:14px}.star:before,.star:after{content:"";flex:1;height:1px;background:var(--line)}
+.logo{width:190px;display:block;margin:6px auto 0}
+.bell{width:190px;height:190px;margin:8px auto 14px;display:grid;place-items:center;background:rgba(14,52,128,.8);border-radius:46% 46% 20% 20%/58% 58% 16% 16%}
+.bell img{width:128px;display:block}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 20px;font:700 14px 'Josefin Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);background:linear-gradient(90deg,#c99a2e,var(--g2));cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.o{background:none;color:#fff;border:1px solid var(--line)}
+.note1{font-size:13px;color:#c9d6ff;margin:6px 0 14px}
+.foot{font-size:12px;color:#aebfee;text-align:center;margin-top:18px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+.card{display:block;width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:16px;padding:16px;margin:0 0 12px;color:#fff;font:inherit;cursor:pointer}
+.card b{display:block;letter-spacing:.08em;margin-bottom:2px}.card span{color:#c9d6ff;font-size:14px}
+.lbl{font-weight:600;letter-spacing:.06em;margin:16px 0 8px}
+.qs{max-height:230px;overflow:auto;padding-right:4px}
+.qi{display:block;position:relative;border:1px solid rgba(212,162,51,.35);border-radius:12px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.qi input{position:absolute;opacity:0}.qi small{display:block;color:var(--g2);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.qi.sel{border-color:var(--g2);background:rgba(246,220,122,.12)}.qi:focus-within{outline:2px solid var(--g2)}
+textarea,input[type=email],input[type=text]{width:100%;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;color:#fff;font:inherit;padding:10px 12px;margin-bottom:8px}
+textarea{height:84px;resize:none}
+.chip{border:1px solid var(--line);background:none;color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;margin:0 6px 6px 0;cursor:pointer}
+.row{display:flex;justify-content:space-between;font-size:13px;color:#c9d6ff}
+.warn{color:#ffb4b4;font-size:13px;margin:0 0 8px}
+.chk{display:flex;gap:10px;align-items:center;margin:10px 0}.chk input{width:20px;height:20px;accent-color:#d4a233}
+.drop{border:1px dashed var(--g2);border-radius:16px;padding:18px;text-align:center;background:rgba(255,255,255,.04);margin:6px 0 10px}
+.ok{color:var(--g2);font-weight:600}
+.mail{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:6px;background:rgba(255,255,255,.05)}.mail small{display:block;color:#aebfee}
+.box{position:relative;min-height:230px;cursor:pointer;text-align:center;margin:6px 0}
+.foil{display:block;margin:10px auto 0;width:150px;animation:fl 3s ease-in-out infinite}
+.hint{color:var(--g2);font-size:14px;margin:4px 0 0}
+.note{display:none;background:#fff;color:var(--navy);border-radius:6px;padding:18px 16px;text-align:center;transform:rotate(-1.5deg);box-shadow:0 14px 30px #0006}
+.box.open .foil,.box.open .hint{display:none}.box.open .note{display:block;animation:unf .7s ease-out}
+.note p{margin:0 0 8px}.br{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.it{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:15px}
+.en{font-style:italic}.en:only-of-type,.it+.en{}
+.au{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.w{border-top:1px solid #c9d3f0;padding-top:10px;font-size:15px}.fr{font-size:13px;opacity:.75;margin:0!important}
+.big{font-size:64px;color:var(--g2);text-shadow:0 0 28px rgba(246,220,122,.7);animation:pop .9s ease-out}
+.sky{position:relative;height:430px;border:1px solid var(--line);border-radius:20px;background:rgba(0,16,64,.7);overflow:hidden;margin:6px 0 12px}
+.sky i{position:absolute;border-radius:50%;background:#fff}
+.sky b{position:absolute;color:var(--g2);text-shadow:0 0 12px rgba(246,220,122,.9);font-size:20px;line-height:1}
+.cnt{margin:0 0 10px}.cnt b{display:block;font-size:58px;line-height:1.05;font-weight:700;letter-spacing:.04em;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}.cnt span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#dbe4ff}
+.sky .st{position:absolute;background:none;border:0;padding:6px;color:var(--g2);font-size:22px;line-height:1;text-shadow:0 0 12px rgba(246,220,122,.9);cursor:pointer;transition:transform .2s}.sky .st.on{transform:scale(1.7)}
+.tip{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.06);min-height:88px;text-align:left;margin-bottom:8px}.tip q{display:block;font-style:italic;margin:0 0 6px}.tip small{color:var(--g2);letter-spacing:.06em;font-size:13px}
+.qi .qit{display:block}.qi em{display:block;color:#c9d6ff;font-size:14px}
+@keyframes fl{50%{transform:translateY(-6px)}}
+@keyframes unf{from{opacity:0;transform:rotate(-1.5deg) scaleY(.2)}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+@keyframes tw{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<img id="srcFoil" src="foil.svg" alt="" hidden>
+<div class="app" id="app" data-s="home">
+<div class="disc">Student concept · LIUC International Marketing project · Not affiliated with or endorsed by Nestlé or Baci Perugina · Demo only, no data is sent</div>
+<header class="hd"><a class="hm" href="#home">‹ Home</a><span class="wm sm">Share the Bacio</span><span class="pill" id="cnt">18+</span></header>
+
+<section class="scr on c" id="s-home">
+ <p class="wm">Share the Bacio</p>
+ <div class="star">★</div>
+ <h1 class="t">Under the same stars</h1>
+ <p class="tag">A Bacio is better than a text</p>
+ <div class="bell"><img data-foil alt="A Baci wrapped in silver foil with blue stars"></div>
+ <div id="hlock"><p class="sub">Upload a receipt from your Baci to unlock 10 baci.</p><button class="btn" data-go="unlock">Upload your receipt</button></div><div id="hopen" hidden><p class="ok" id="hleft"></p><button class="btn" data-start="share">Share a bacio</button>
+ <p class="note1">with someone you love or a stranger</p>
+ <button class="btn o" data-start="get">Get a bacio</button>
+ <p class="note1">from a stranger who cares</p></div>
+ <p class="foot">18+ only · Messages are filtered and reviewed · Be kind<br>Student prototype with sample data · Not an official Baci Perugina service</p>
+</section>
+
+<section class="scr" id="s-unlock">
+ <h2 class="t">Unlock your bacios</h2>
+ <p class="sub">One receipt from a Baci purchase unlocks 10 baci to send or receive.</p>
+ <label class="chk"><input type="checkbox" id="age"><span>I’m 18 or older</span></label>
+ <div class="drop"><div id="recs">Add your receipt to continue</div><br><button class="btn o" id="rec" style="width:auto;padding:10px 22px">Upload receipt</button></div>
+
+ <button class="btn" id="cont" disabled>Unlock 10 baci</button>
+</section>
+
+<section class="scr" id="s-who">
+ <h2 class="t">Who is it for?</h2>
+ <p class="sub">Every bacio carries a note. Choose where it goes.</p>
+ <button class="card" data-mode="love"><b>Someone I love</b><span>Family, friends, partner. They get it by email.</span></button>
+ <button class="card" data-mode="stranger"><b>A stranger</b><span>A kind word for someone you’ll never meet. They find it on the site, anonymously.</span></button>
+</section>
+
+<section class="scr" id="s-write">
+ <h2 class="t">Write a bacio</h2>
+ <p class="sub" id="wt"></p>
+ <div class="lbl">Choose a note</div>
+ <div class="qs" id="ql"></div>
+ <div class="lbl">Add your own words (optional)</div>
+ <div id="chips"><button class="chip" data-p="Thinking of you. ">Thinking of you</button><button class="chip" data-p="You’ve got this. ">You’ve got this</button><button class="chip" data-p="I miss you. ">I miss you</button></div>
+ <textarea id="words" maxlength="140" placeholder="A few kind words…"></textarea>
+ <div class="row"><span>Messages are filtered and reviewed</span><span id="len">0/140</span></div>
+ <p class="warn" id="warn" hidden>Let’s keep it kind. Please rephrase your message.</p>
+ <div id="love"><div class="lbl">Their email</div><input type="email" id="em" placeholder="name@email.com"><input type="text" id="fr" placeholder="Your first name (optional)"></div>
+ <br><button class="btn" id="pv" disabled>Preview bacio</button>
+</section>
+
+<section class="scr c" id="s-preview">
+ <h2 class="t">How it will arrive</h2>
+ <div class="mail"><small id="msml">Email subject</small><b id="subj"></b></div>
+ <div class="box" id="pbox"></div>
+ <button class="btn" id="send">Send bacio</button><br>
+ <button class="btn o" data-go="write">Edit</button>
+</section>
+
+<section class="scr c" id="s-sent">
+ <div class="big">★</div>
+ <h2 class="t">Your bacio is on its way</h2>
+ <p class="sub" id="sm"></p>
+ <p class="note1">A bacio is a one-way gesture: no replies, only kindness passed on.</p>
+ <button class="btn" data-go="sky">See the sky of baci</button><br>
+ <button class="btn o" data-start="share">Send another</button>
+ <p class="foot" id="left"></p>
+</section>
+
+<section class="scr c" id="s-get">
+ <h2 class="t">A bacio for you</h2>
+ <p class="sub">From a stranger who cares about you</p>
+ <div class="box" id="gbox"></div>
+ <div id="after" hidden>
+  <p class="note1">Replies aren’t possible, but you can pass the kindness on.</p>
+  <button class="btn" data-start="share">Send a bacio forward</button><br>
+  <button class="btn o" data-go="sky">See the sky of baci</button>
+ </div>
+</section>
+
+<section class="scr c" id="s-sky">
+ <h2 class="t">The sky of baci</h2>
+ <div class="cnt"><b id="skn">3,482</b><span>baci sent under the same stars</span></div>
+ <p class="sub">Every star is a bacio.</p>
+ <div class="sky" id="skyb"></div>
+ <div class="tip" id="tip"></div>
+ <p class="note1" id="skc"></p>
+ <button class="btn" data-start="share">Send a bacio</button><br>
+ <button class="btn o" data-go="home">Home</button>
+</section>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FOIL=$('#srcFoil').src;
+$$('[data-foil]').forEach(i=>i.src=FOIL);
+const Q=[
+{it:'Siamo fatti della stessa sostanza dei sogni.',en:'We are such stuff as dreams are made on.',a:'William Shakespeare'},
+{it:'È giunto il tempo di riaccendere le stelle…',en:'It is high time to rekindle the stars…',a:'Guillaume Apollinaire'},
+{it:'Dove sono i tuoi amici, là sono le tue ricchezze.',en:'Where your friends are, there are your riches.',a:'Plautus'},
+{it:'Per sentire la gioia devi condividerla.',en:'To feel joy, you must share it.',a:'Mark Twain'},
+{it:'Lancia il tuo cuore davanti a te, e corri a raggiungerlo.',en:'Throw your heart ahead of you, and run to catch it.',a:'Arabic proverb'},
+{it:'Il bacio è un dolce trovarsi dopo essersi a lungo cercati.',en:'A kiss is a sweet finding after a long search.',a:'Anonymous'},
+{it:'Un amico è un dono che fai a te stesso.',en:'A friend is a gift you give yourself.',a:'Robert Louis Stevenson'},
+{it:'Amici sono solo coloro a cui non temiamo di aprire il nostro cuore.',en:'Friends are those to whom we need not fear to open our hearts.',a:'Aelred of Rievaulx'},
+{it:'I legami più profondi non sono fatti né di corde né di nodi, eppure nessuno li scioglie.',en:'The deepest bonds are made of neither ropes nor knots, and yet no one can undo them.',a:'Lao Tzu'},
+{it:'I veri amici sono sempre liberi di separarsi, senza separarsi mai.',en:'True friends are always free to part, without ever parting.',a:'Alfred Bougeard'},
+{it:'Eravamo insieme, tutto il resto del mondo l’ho dimenticato.',en:'We were together. I forgot the rest of the world.',a:'Walt Whitman'},
+{it:'Ogni bacio chiama un altro bacio.',en:'Every kiss calls for another kiss.',a:'Marcel Proust'},
+{it:'Nessun limite eccetto il cielo.',en:'No limit but the sky.',a:'Miguel de Cervantes'},
+{it:'Osa vivere la vita che hai sognato.',en:'Dare to live the life you have dreamed of.',a:'Ralph Waldo Emerson'},
+{it:'L’amicizia moltiplica i beni e ripartisce i mali.',en:'Friendship multiplies goods and shares out evils.',a:'Baltasar Gracián'},
+{it:'Un bacio, un bacio ancora, un altro bacio.',en:'A kiss, another kiss, and yet another.',a:'Giuseppe Verdi'}];
+const P=[{q:4,w:'The first weeks away from home are the hardest. You’re doing better than you think.'},{q:2,w:'New city, new routine. I hope today gives you one small good thing.'},{q:3,w:'Someone you’ll never meet is rooting for you tonight.'}];
+const S={ok:false,left:0,mode:'love',q:null,words:'',email:'',from:'',next:'share',rc:false,sent:0,gi:0,gOpen:false,log:[]};
+const R=['home','unlock','who','write','preview','sent','get','sky'];
+function show(){let h=location.hash.slice(1);if(!R.includes(h))h='home';
+ $('#app').dataset.s=h;$$('.scr').forEach(e=>e.classList.toggle('on',e.id==='s-'+h));
+ ({write:renderWrite,preview:renderPreview,sent:renderSent,get:renderGet,sky:renderSky})[h]?.();
+ $('#cnt').textContent=S.ok?S.left+' left':'18+';$('#hlock').hidden=S.ok;$('#hopen').hidden=!S.ok;$('#hleft').textContent=S.left+' baci left';scrollTo(0,0)}
+addEventListener('hashchange',show);
+function go(n){location.hash.slice(1)===n?show():location.hash=n}
+function start(k){S.next=k;S.ok?go(k==='share'?'who':'get'):go('unlock')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-start],[data-go],[data-mode]');if(!t)return;
+ if(t.dataset.start)start(t.dataset.start);else if(t.dataset.go)go(t.dataset.go);else{S.mode=t.dataset.mode;go('write')}});
+/* unlock */
+function chk(){$('#cont').disabled=!($('#age').checked&&S.rc)}
+$('#age').onchange=chk;
+$('#rec').onclick=()=>{S.rc=true;$('#recs').innerHTML='<span class="ok">receipt.jpg added ✓</span> (demo)';chk()};
+
+$('#cont').onclick=()=>{S.ok=true;S.left=10;go('home')};
+/* write */
+function renderWrite(){$('#wt').textContent=S.mode==='love'?'for someone you love':'for a stranger who could use a kind word';
+ $('#love').style.display=S.mode==='love'?'block':'none';
+ $('#ql').innerHTML=Q.map((x,i)=>`<label class="qi${S.q===i?' sel':''}"><input type="radio" name="q" value="${i}"${S.q===i?' checked':''}><b class="qit">${x.it}</b><em>${x.en}</em><small>${x.a}</small></label>`).join('');
+ $('#words').value=S.words;$('#em').value=S.email;$('#fr').value=S.from;val()}
+$('#ql').onchange=e=>{S.q=+e.target.value;$$('.qi').forEach((l,i)=>l.classList.toggle('sel',i===S.q));val()};
+$('#words').oninput=e=>{S.words=e.target.value;val()};
+$('#em').oninput=e=>{S.email=e.target.value;val()};
+$('#fr').oninput=e=>{S.from=e.target.value};
+$('#chips').onclick=e=>{const p=e.target.dataset.p;if(p&&(S.words+p).length<=140){S.words+=p;$('#words').value=S.words;val()}};
+function val(){const bad=/\b(hate|stupid|ugly|idiot|kill)\b/i.test(S.words);$('#warn').hidden=!bad;$('#len').textContent=S.words.length+'/140';
+ const em=S.mode==='stranger'||/^\S+@\S+\.\S+$/.test(S.email);$('#pv').disabled=bad||!em||(S.q===null&&!S.words.trim())}
+$('#pv').onclick=()=>go('preview');
+/* unwrap */
+function fill(b,d,cb){const x=d.q===null?null:Q[d.q];
+ b.classList.remove('open');
+ b.innerHTML=`<img class="foil" src="${FOIL}" alt="A Baci wrapped in foil"><p class="hint">Tap to unwrap</p><div class="note"><p class="br">★ Under the same stars ★</p>${x?(x.it?`<p class="it">${x.it}</p>`:'')+`<p class="${x.it?'en':'it'}">${x.en}</p><p class="au">${x.a}</p>`:''}${d.w?`<p class="w">“${esc(d.w)}”</p>`:''}<p class="fr">From ${esc(d.f)}</p></div>`;
+ b.onclick=()=>{if(!b.classList.contains('open')){b.classList.add('open');cb&&cb()}}}
+function renderPreview(){const f=S.mode==='love'?(S.from.trim()||'someone who loves you'):'a stranger who cares about you';
+ $('#msml').textContent=S.mode==='love'?'Email subject':'How a stranger will find it';$('#subj').textContent=S.mode==='love'?(S.from.trim()||'Someone who loves you')+' sent you a bacio':'It waits on the site until they tap “Get a bacio”';
+ fill($('#pbox'),{q:S.q===null&&!S.words.trim()?2:S.q,w:S.words.trim(),f})}
+$('#send').onclick=()=>{S.left=Math.max(0,S.left-1);S.sent++;S.log.push({mode:S.mode,w:S.words.trim()});go('sent')};
+function renderSent(){$('#sm').textContent=S.mode==='love'?'We emailed a private link to '+(S.email||'them')+'. They can unwrap it once.':'It will wait on the site until a stranger taps “Get a bacio” and unwraps it.';
+ $('#left').textContent=S.left+' baci left on this receipt'}
+function renderGet(){const p=P[S.gi%P.length];S.gi++;$('#after').hidden=true;
+ fill($('#gbox'),{q:p.q,w:p.w,f:'a stranger who cares about you'},()=>{S.left=Math.max(0,S.left-1);$('#cnt').textContent=S.ok?S.left+' left':'18+';$('#after').hidden=false})}
+/* sky */
+const T=[
+{m:'You’ve got this. Call me after your exam.',a:'Ann Arbor, Michigan',b:'Naperville, Illinois'},
+{m:'Greetings from the other side of the Atlantic.',a:'Chicago, Illinois',b:'Perugia, Italy'},
+{m:'Thinking of you today.',a:'Bloomington, Indiana',b:'Las Vegas, Nevada'},
+{m:'New city, same stars.',a:'Detroit, Michigan',b:'Milan, Italy'},
+{m:'The first weeks are the hardest. You’re doing better than you think.',a:'Madison, Wisconsin',b:'Columbus, Ohio'},
+{m:'Saving you a seat at the table.',a:'Indianapolis, Indiana',b:'Rome, Italy'},
+{m:'Mom says hi. So do I.',a:'Evanston, Illinois',b:'Lansing, Michigan'},
+{m:'Someone you’ll never meet is rooting for you.',a:'Las Vegas, Nevada',b:'West Lafayette, Indiana'},
+{m:'Welcome to your new place.',a:'Milan, Italy',b:'Ann Arbor, Michigan'},
+{m:'Write when you land.',a:'Florence, Italy',b:'Chicago, Illinois'},
+{m:'Distance means so little when someone means so much.',a:'Castano Primo, Italy',b:'Muskegon, Michigan'},
+{m:'Thinking of you before your first shift.',a:'Grand Rapids, Michigan',b:'Boston, Massachusetts'},
+{m:'Your room will feel like home soon.',a:'Rome, Italy',b:'Austin, Texas'},
+{m:'Proud of you. Always.',a:'Lyon, France',b:'Chicago, Illinois'},
+{m:'Hope the rain stays away today.',a:'Manchester, England',b:'Seattle, Washington'},
+{m:'Eat something warm tonight.',a:'Milwaukee, Wisconsin',b:'Madrid, Spain'},
+{m:'A small good thing is coming your way.',a:'Sydney, Australia',b:'Naples, Italy'},
+{m:'You are not as far as you feel.',a:'Minneapolis, Minnesota',b:'Paris, France'},
+{m:'Save me a seat at the next holiday.',a:'Turin, Italy',b:'Cleveland, Ohio'},
+{m:'Good luck on your interview.',a:'Denver, Colorado',b:'Fort Wayne, Indiana'},
+{m:'Call me when you get there.',a:'Barcelona, Spain',b:'Dayton, Ohio'},
+{m:'You make the world feel smaller.',a:'Portland, Oregon',b:'Melbourne, Australia'},
+{m:'Keep going. Someone is cheering for you.',a:'Bologna, Italy',b:'Phoenix, Arizona'},
+{m:'The coffee is on me, next time.',a:'London, England',b:'Kalamazoo, Michigan'},
+{m:'Finals week will pass. I’m with you.',a:'Champaign, Illinois',b:'Perugia, Italy'},
+{m:'Sending sunshine from the other side of the world.',a:'Brisbane, Australia',b:'Detroit, Michigan'},
+{m:'Home is never far.',a:'Springfield, Illinois',b:'Florence, Italy'},
+{m:'Thinking of you across the ocean.',a:'Valencia, Spain',b:'Boulder, Colorado'},
+{m:'You’ve got people here.',a:'Nashville, Tennessee',b:'Bordeaux, France'},
+{m:'A little kindness, delivered.',a:'Bergamo, Italy',b:'Atlanta, Georgia'},
+{m:'Welcome to the neighborhood.',a:'Brooklyn, New York',b:'Lake Como, Italy'},
+{m:'Breathe. You’re doing great.',a:'Las Vegas, Nevada',b:'Leeds, England'}];
+function tip(i){const e=$('#tip');if(i===null){e.innerHTML='<small>Tap a star to see where it landed.</small>';return}
+ if(i<T.length){const s=T[i];e.innerHTML=`<q>${esc(s.m)}</q><small>${s.a} → ${s.b}</small>`}
+ else{const g=S.log[i-T.length];e.innerHTML=`<q>${g.mode==='stranger'&&g.w?esc(g.w):'A private bacio for someone you love'}</q><small>From you · just now</small>`}}
+function renderSky(){let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;let h='';
+ for(let i=0;i<70;i++){const s=1+rnd()*3;h+=`<i style="left:${rnd()*96}%;top:${rnd()*94}%;width:${s}px;height:${s}px;opacity:${.4+rnd()*.6};animation:tw ${2+rnd()*4}s ${rnd()*3}s infinite"></i>`}
+ for(let i=0;i<T.length+S.sent;i++)h+=`<button class="st" data-i="${i}" aria-label="Bacio ${i+1}" style="left:${4+rnd()*84}%;top:${4+rnd()*80}%">★</button>`;
+ $('#skyb').innerHTML=h;$('#skn').textContent=(3482+S.sent).toLocaleString('en-US');$('#skc').textContent='Sample data · stars from 63 cities in 6 countries';tip(null)}
+$('#skyb').onclick=e=>{const b=e.target.closest('.st');if(!b)return;$$('.st').forEach(x=>x.classList.toggle('on',x===b));tip(+b.dataset.i)};
+show();
+</script></body></html>
